@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RS Vendor | Products</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--red:#ff668a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins';
+}
+
+/* DARK BACKGROUND */
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#0f001f,
+#1a0033,
+#000000
+);
+
+color:white;
+
+min-height:100vh;
+
+}
+
+/* NAVBAR */
+
+nav{
+
+display:flex;
+
+justify-content:space-between;
+
+padding:15px 30px;
+
+background:var(--red);
+
+align-items:center;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+margin-left:20px;
+
+color:#ffd700;
+
+font-weight:500;
+
+}
+
+/* LOGO */
+
+.logo-box{
+display:flex;
+align-items:center;
+}
+
+.logo{
+height:40px;
+margin-right:10px;
+}
+
+.brand{
+font-weight:700;
+font-size:20px;
+color:white;
+}
+
+/* SEARCH */
+
+.search-box{
+
+text-align:center;
+
+margin:25px;
+
+}
+
+.search-box input{
+
+width:90%;
+
+max-width:400px;
+
+padding:12px;
+
+border-radius:10px;
+
+border:1px solid #ccc;
+
+}
+
+/* PRODUCTS GRID */
+
+.cards{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:25px;
+
+padding:20px;
+
+}
+
+/* CARD */
+
+.card{
+
+width:240px;
+
+background:white;
+
+color:black;
+
+border-radius:18px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,0.5);
+
+transition:0.3s;
+
+position:relative;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+/* BADGE */
+
+.badge{
+
+position:absolute;
+
+top:10px;
+
+left:10px;
+
+background:red;
+
+color:white;
+
+padding:4px 10px;
+
+border-radius:8px;
+
+font-size:12px;
+
+}
+
+/* IMAGE */
+
+.card img{
+
+width:100%;
+
+height:150px;
+
+object-fit:contain;
+
+padding:12px;
+
+}
+
+/* TITLE */
+
+.card h3{
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+/* VALUES */
+
+.values{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:8px;
+
+padding:10px;
+
+}
+
+/* BUTTON */
+
+.value-btn{
+
+padding:8px 14px;
+
+border:none;
+
+background:#ffd700;
+
+color:black;
+
+border-radius:8px;
+
+cursor:pointer;
+
+font-weight:600;
+
+transition:0.2s;
+
+}
+
+.value-btn:hover{
+
+background:#ffcc00;
+
+transform:scale(1.05);
+
+}
+
+/* CART BUTTON */
+
+.cart-box{
+
+position:fixed;
+
+bottom:20px;
+
+right:20px;
+
+background:#333;
+
+color:white;
+
+padding:12px 18px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:600;
+
+}
+
+.cart-count{
+
+background:red;
+
+color:white;
+
+border-radius:50%;
+
+padding:3px 8px;
+
+margin-left:5px;
+
+font-size:12px;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.card{
+
+width:90%;
+
+}
+
+}
+
+/* LOGO WATERMARK */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:translate(-50%,-50%);
+
+width:300px;
+height:300px;
+
+background-image:url("logo.png");
+
+background-size:contain;
+
+background-repeat:no-repeat;
+
+opacity:0.04;
+
+z-index:-1;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo-box">
+
+<img src="logo.png" class="logo">
+
+<span class="brand">
+RS Vendor
+</span>
+
+</div>
+
+<div>
+
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="payment.html">Payment</a>
+<a href="about.html">About</a>
+
+</div>
+
+</nav>
+
+<!-- SEARCH -->
+
+<div class="search-box">
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search gift cards..."
+onkeyup="searchCards()">
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="cards">
+
+<!-- AMAZON -->
+
+<div class="card" data-name="amazon">
+
+<div class="badge">🔥 Popular</div>
+
+<img src="amazon.png">
+
+<h3>Amazon</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Amazon',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Amazon',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Amazon',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Amazon',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Amazon',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Amazon',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Amazon',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Amazon',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+<!-- FLIPKART -->
+
+<div class="card" data-name="flipkart">
+
+<img src="flipkart.png">
+
+<h3>Flipkart</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Flipkart',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Flipkart',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Flipkart',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Flipkart',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Flipkart',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Flipkart',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Flipkart',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Flipkart',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+<!-- PLAY STORE -->
+
+<div class="card" data-name="playstore">
+
+<img src="playstore.png">
+
+<h3>Play Store</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Play Store',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Play Store',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Play Store',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Play Store',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Play Store',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Play Store',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Play Store',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Play Store',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+
+</div>
+<div class="cards">
+    <!-- APPLE -->
+
+<div class="card" data-name="apple">
+
+<div class="badge">🔥 Popular</div>
+
+<img src="apple.png">
+
+<h3>Apple</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Apple',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Apple',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Apple',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Apple',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Apple',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Apple',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Apple',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Apple',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+
+<!-- MYNTRA -->
+
+<div class="card" data-name="myntra">
+
+<img src="myntra.png">
+
+<h3>Myntra</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Myntra',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Myntra',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Myntra',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Myntra',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Myntra',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Myntra',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Myntra',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Myntra',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+
+<!-- SWIGGY -->
+
+<div class="card" data-name="swiggy">
+
+<img src="swiggy.png">
+
+<h3>Swiggy</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Swiggy',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Swiggy',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Swiggy',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Swiggy',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Swiggy',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Swiggy',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Swiggy',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Swiggy',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+
+<!-- ZOMATO -->
+
+<div class="card" data-name="zomato">
+
+<img src="zomato.png">
+
+<h3>Zomato</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Zomato',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Zomato',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Zomato',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Zomato',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Zomato',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Zomato',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Zomato',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Zomato',10000)">₹10000</button>
+
+</div>
+
+</div>
+
+
+<!-- BLINKIT -->
+
+<div class="card" data-name="blinkit">
+
+<img src="blinkit.png">
+
+<h3>Blinkit</h3>
+
+<div class="values">
+
+<button class="value-btn" onclick="addToCart('Blinkit',1000)">₹1000</button>
+<button class="value-btn" onclick="addToCart('Blinkit',1500)">₹1500</button>
+<button class="value-btn" onclick="addToCart('Blinkit',2000)">₹2000</button>
+<button class="value-btn" onclick="addToCart('Blinkit',3500)">₹3500</button>
+<button class="value-btn" onclick="addToCart('Blinkit',4000)">₹4000</button>
+<button class="value-btn" onclick="addToCart('Blinkit',5000)">₹5000</button>
+<button class="value-btn" onclick="addToCart('Blinkit',7000)">₹7000</button>
+<button class="value-btn" onclick="addToCart('Blinkit',10000)">₹10000</button>
+
+</div>
+
+</div>
+</div>
+
+<!-- CART BUTTON -->
+
+<div class="cart-box"
+onclick="goCart()">
+
+🛒 Cart
+<span id="cartCount"
+class="cart-count">0</span>
+
+</div>
+
+<script>
+
+/* LOAD CART */
+
+let cart =
+JSON.parse(localStorage.getItem('cart'))
+|| [];
+
+/* UPDATE COUNT */
+
+document.getElementById(
+'cartCount'
+).innerText = cart.length;
+
+/* ADD TO CART */
+
+function addToCart(name,value){
+
+cart.push({name,value});
+
+localStorage.setItem(
+'cart',
+JSON.stringify(cart)
+);
+
+document.getElementById(
+'cartCount'
+).innerText = cart.length;
+
+alert(name+" ₹"+value+" added");
+
+}
+
+/* GO CART */
+
+function goCart(){
+
+window.location.href="cart.html";
+
+}
+
+/* SEARCH */
+
+function searchCards(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+let name =
+card.getAttribute("data-name");
+
+if(name.includes(input)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

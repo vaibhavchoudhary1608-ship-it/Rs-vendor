@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RS Vendor | Payment</title>
+
+<style>
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#0f001f,
+#1a0033,
+#000000
+);
+
+font-family:Poppins;
+
+color:white;
+
+text-align:center;
+
+}
+
+/* NAVBAR */
+
+nav{
+
+background:#ff668a;
+
+padding:15px;
+
+}
+
+nav a{
+
+color:#ffd700;
+
+text-decoration:none;
+
+margin:15px;
+
+font-weight:600;
+
+}
+
+/* PAYMENT BOX */
+
+.payment-box{
+
+background:white;
+
+color:black;
+
+padding:25px;
+
+border-radius:18px;
+
+max-width:400px;
+
+margin:auto;
+
+margin-top:50px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,0.5);
+
+}
+
+.qr-img{
+
+width:220px;
+
+margin:15px 0;
+
+}
+
+.upi-text{
+
+font-weight:600;
+
+font-size:18px;
+
+margin-top:10px;
+
+color:#333;
+
+}
+
+/* TIMER */
+
+.timer{
+
+font-size:18px;
+
+color:red;
+
+font-weight:bold;
+
+margin-top:10px;
+
+}
+
+/* BUTTONS */
+
+.confirm-btn{
+
+background:#28a745;
+
+color:white;
+
+border:none;
+
+padding:12px 20px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin:10px;
+
+font-weight:600;
+
+}
+
+.refresh-btn{
+
+background:red;
+
+color:white;
+
+border:none;
+
+padding:10px 18px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:600;
+
+}
+
+.note{
+
+font-size:14px;
+
+color:#666;
+
+margin-top:8px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<a href="index.html">Home</a>
+
+<a href="products.html">Products</a>
+
+<a href="cart.html">Cart</a>
+
+<a href="about.html">About</a>
+
+</nav>
+
+<!-- PAYMENT BOX -->
+
+<div class="payment-box">
+
+<h2>Scan & Pay</h2>
+<h3 id="totalAmount"></h3>
+
+<p id="tripleValue"
+style="
+color:green;
+font-weight:bold;
+margin-bottom:10px;
+">
+</p>
+
+<img src="qr.png" class="qr-img">
+
+<p class="upi-text">
+
+UPI ID: slayerchoudhary@fam
+
+</p>
+
+<p class="note">
+
+Scan QR using GPay / PhonePe / Paytm
+
+</p>
+
+<p class="timer">
+
+Time left: <span id="time">10:00</span>
+
+</p>
+
+<button class="confirm-btn"
+onclick="paymentSuccess()">
+
+Confirm Payment
+
+</button>
+
+<button class="refresh-btn"
+onclick="resetCart()">
+
+Refresh
+
+</button>
+
+</div>
+
+<script>
+/* LOAD CART */
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+/* CALCULATE TOTAL */
+
+let total = 0;
+
+cart.forEach(item => {
+
+total += item.value;
+
+});
+
+/* TRIPLE VALUE */
+
+let tripleTotal =
+total * 3;
+
+/* DISPLAY TOTAL */
+
+document.getElementById(
+"totalAmount"
+).innerText =
+"Total Amount: ₹" + total;
+
+/* DISPLAY TRIPLE VALUE */
+
+document.getElementById(
+"tripleValue"
+).innerText =
+"You will get value worth ₹" + tripleTotal;
+
+
+/* TIMER 10 MIN */
+
+let time = 600;
+
+let timer = setInterval(function(){
+
+let minutes =
+Math.floor(time/60);
+
+let seconds =
+time % 60;
+
+seconds =
+seconds < 10
+? "0"+seconds
+: seconds;
+
+document.getElementById(
+"time"
+).innerText =
+minutes + ":" + seconds;
+
+time--;
+
+if(time < 0){
+
+clearInterval(timer);
+
+alert("Time expired!");
+
+localStorage.removeItem("cart");
+
+window.location.href="index.html";
+
+}
+
+},1000);
+
+/* PAYMENT SUCCESS */
+
+function paymentSuccess(){
+
+window.location.href="success.html";
+
+}
+
+/* RESET CART */
+
+function resetCart(){
+
+localStorage.removeItem("cart");
+
+window.location.href="index.html";
+
+}
+
+
+</script>
+
+</body>
+
+</html>

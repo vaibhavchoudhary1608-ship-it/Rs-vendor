@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS Vendor | Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --blue:#d4ffd7;
+  --black:#ffffff00;
+  --purple:#929aed;
+  --red:#ff668a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins';
+}
+
+/* GLOBAL TEXT FIX */
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#0f001f,
+#1a0033,
+#000000
+);
+
+color:#ffd700; /* GOLD TEXT */
+
+min-height:100vh;
+
+}
+body{
+
+background-image:url("bg.png");
+
+background-repeat:no-repeat;   /* STOP repeating */
+
+background-size:cover;         /* FILL screen */
+
+background-position:center;    /* CENTER image */
+
+background-attachment:fixed;   /* SMOOTH look */
+
+color:#ffd700;
+
+min-height:100vh;
+
+}
+
+/* FIX ALL HEADINGS */
+
+h1,h2,h3,h4,h5,h6{
+
+color:#ffd700;
+
+}
+
+/* FIX PARAGRAPHS */
+
+p{
+
+color:#ffd700;
+
+}
+/* LOGO WATERMARK */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+width:420px;
+height:420px;
+
+background-image:
+url("logo.png");
+
+background-repeat:no-repeat;
+
+background-size:contain;
+
+opacity:0.04;
+
+z-index:-1;
+
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 30px;
+  background:var(--green);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+nav h1{
+font-weight:700;
+}
+
+nav a{
+
+color:#ffd700;
+
+margin-left:25px;   /* GAP BETWEEN ITEMS */
+
+text-decoration:none;
+
+font-weight:500;
+
+padding:6px 10px;   /* EXTRA SPACE */
+
+border-radius:6px;
+
+transition:0.3s;
+
+}
+
+nav a:hover{
+
+color:#ff0033;
+
+background:rgba(255,255,255,0.08);
+
+}
+
+/* HERO WITH IMAGE BG */
+.hero{
+position:relative;
+height:70vh;
+background:url('bg.png') center/cover no-repeat;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.5);
+}
+
+.overlay{
+position:relative;
+color:white;
+text-align:center;
+padding:20px;
+animation:fadeIn 1.2s ease-in-out;
+}
+
+.overlay h2{
+font-size:42px;
+margin-bottom:10px;
+}
+
+.overlay p{
+font-size:18px;
+margin-bottom:18px;
+}
+
+.overlay a{
+background:var(--yellow);
+padding:12px 24px;
+text-decoration:none;
+border-radius:8px;
+color:#333;
+font-weight:600;
+transition:0.3s;
+}
+
+.overlay a:hover{
+background:#ffcf4a;
+transform:scale(1.05);
+}
+
+/* OFFER BANNER */
+.offer{
+background:var(--yellow);
+text-align:center;
+padding:12px;
+font-weight:600;
+animation:fadeIn 1s;
+}
+
+/* FEATURES */
+.section{
+padding:45px 20px;
+text-align:center;
+}
+
+.features{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.feature-box{
+width:250px;
+margin:15px;
+background:white;
+padding:22px;
+border-radius:15px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.feature-box:hover{
+transform:translateY(-8px) scale(1.03);
+}
+
+.footer{
+text-align:center;
+padding:15px;
+background:var(--green);
+margin-top:30px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+/* LOGO */
+
+.logo-box{
+display:flex;
+align-items:center;
+}
+
+.logo{
+height:40px;
+margin-right:10px;
+}
+
+.brand{
+font-weight:700;
+font-size:20px;
+color:#333;
+}
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+width:300px;
+height:300px;
+
+background-image:
+url("logo.png");
+
+background-size:contain;
+
+background-repeat:no-repeat;
+
+opacity:0.06; /* watermark */
+
+z-index:-1;
+
+}
+/* MOBILE NAV FIX */
+
+@media(max-width:768px){
+
+nav{
+
+flex-direction:column;
+
+}
+
+nav div{
+
+margin-top:10px;
+
+}
+
+nav a{
+
+margin:8px;
+
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo-box">
+
+<img src="logo.png"
+class="logo">
+
+<span class="brand">
+RS Vendor
+</span>
+
+</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart</a>
+    <a href="payment.html">Payment</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<div class="offer">
+🔥 Special Offer: Pay ₹700 → Get ₹1400 Value
+</div>
+
+<section class="hero">
+
+<div class="overlay">
+<h2>Welcome to RS Vendor</h2>
+<p>Premium Digital Gift Cards Marketplace</p>
+<a href="products.html">Browse Gift Cards</a>
+</div>
+
+</section>
+
+<section class="section">
+
+<h2>Why Choose RS Vendor?</h2>
+
+<div class="features">
+
+<div class="feature-box">
+<h3>🎁 Double Value</h3>
+<p>Enjoy exclusive promotional gift card value offers.</p>
+</div>
+
+<div class="feature-box">
+<h3>⚡ Fast Processing</h3>
+<p>Quick order handling after successful payment.</p>
+</div>
+
+<div class="feature-box">
+<h3>🔒 Secure Payment</h3>
+<p>Trusted UPI-based secure transactions.</p>
+</div>
+
+<div class="feature-box">
+<h3>📱 Mobile Friendly</h3>
+<p>Designed to work smoothly on all devices.</p>
+</div>
+
+</div>
+
+</section>
+
+<div class="footer">
+© 2026 RS Vendor Gift Card Marketplace
+</div>
+
+</body>
+</html>

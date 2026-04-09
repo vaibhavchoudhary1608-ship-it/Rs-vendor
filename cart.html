@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>RS Vendor | Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--blue:#d4ffd7;
+  --black:#ffffff00;
+  --purple:#929aed;
+  --red:#ff668a;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins';
+}
+
+/* DARK THEME BACKGROUND */
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#0f001f,
+#1a0033,
+#000000
+);
+
+color:#ffd700; /* GOLD TEXT */
+
+min-height:100vh;
+
+}
+
+/* FIX ALL HEADINGS */
+
+h1,h2,h3,h4,h5,h6{
+
+color:#ffd700;
+
+}
+
+/* FIX PARAGRAPHS */
+
+p{
+
+color:#ffd700;
+
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:15px 30px;
+background:var(--green);
+}
+
+nav a{
+text-decoration:none;
+margin-left:15px;
+color:#333;
+}
+
+/* MAIN LAYOUT */
+
+.container{
+display:flex;
+flex-wrap:wrap;
+padding:25px;
+}
+
+/* LEFT SIDE */
+
+.cart-left{
+flex:2;
+margin-right:20px;
+}
+
+/* CART ITEM */
+
+.cart-item{
+background:white;
+margin-bottom:15px;
+padding:18px;
+border-radius:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.item-name{
+font-weight:600;
+}
+
+.remove-btn{
+background:red;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* RIGHT SIDE SUMMARY */
+
+.cart-right{
+flex:1;
+background:white;
+padding:20px;
+border-radius:12px;
+height:fit-content;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.total-box{
+margin-top:10px;
+font-size:18px;
+font-weight:600;
+}
+
+.pay-btn{
+margin-top:15px;
+width:100%;
+padding:12px;
+background:var(--yellow);
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* EMPTY CART */
+
+.empty{
+text-align:center;
+margin-top:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.container{
+flex-direction:column;
+}
+
+.cart-left{
+margin-right:0;
+}
+
+}
+/* LOGO */
+
+.logo-box{
+display:flex;
+align-items:center;
+}
+
+.logo{
+height:40px;
+margin-right:10px;
+}
+
+.brand{
+font-weight:700;
+font-size:20px;
+color:#333;
+}
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+width:300px;
+height:300px;
+
+background-image:
+url("logo.png");
+
+background-size:contain;
+
+background-repeat:no-repeat;
+
+opacity:0.06; /* watermark */
+
+z-index:-1;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo-box">
+
+<img src="logo.png"
+class="logo">
+
+<span class="brand">
+RS Vendor
+</span>
+
+</div>
+
+<div>
+
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="payment.html">Payment</a>
+<a href="about.html">About</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<!-- LEFT SIDE -->
+
+<div class="cart-left">
+
+<h2>Your Cart</h2>
+
+<div id="cartList"></div>
+
+<div id="emptyMsg" class="empty">
+
+<h3>🛒 Your cart is empty</h3>
+
+<a href="products.html">
+
+<button class="pay-btn">
+
+Browse Products
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="cart-right" id="summaryBox">
+
+<h3>Order Summary</h3>
+
+<div class="total-box">
+
+Total Pay:
+₹ <span id="totalAmount">0</span>
+
+</div>
+
+<div class="total-box">
+
+🎁 You Get Value:
+₹ <span id="doubleAmount">0</span>
+
+</div>
+
+<button class="pay-btn"
+onclick="goPayment()">
+
+Proceed to Payment
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let cart =
+JSON.parse(
+localStorage.getItem('cart')
+) || [];
+
+let cartList =
+document.getElementById(
+'cartList'
+);
+
+let total = 0;
+
+function loadCart(){
+
+if(cart.length===0){
+
+document.getElementById(
+'emptyMsg'
+).style.display='block';
+
+document.getElementById(
+'summaryBox'
+).style.display='none';
+
+return;
+
+}
+
+document.getElementById(
+'emptyMsg'
+).style.display='none';
+
+cart.forEach((item,index)=>{
+
+let div =
+document.createElement('div');
+
+div.className='cart-item';
+
+div.innerHTML=`
+
+<div class="item-name">
+
+${item.name} ₹${item.value}
+
+</div>
+
+<button class="remove-btn"
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+`;
+
+cartList.appendChild(div);
+
+total += item.value;
+
+});
+
+document.getElementById(
+'totalAmount'
+).innerText=total;
+
+document.getElementById(
+'doubleAmount'
+).innerText=total*2;
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem(
+'cart',
+JSON.stringify(cart)
+);
+
+location.reload();
+
+}
+
+function goPayment(){
+
+localStorage.setItem(
+'totalAmount',
+total
+);
+
+window.location.href=
+'payment.html';
+
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>
